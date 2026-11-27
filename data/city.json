@@ -1,0 +1,74 @@
+{
+	"_comment": "Magnet City content. World units: the street is 360 wide; the magnet rolls forward at tuning.speed units a second. An item can be pulled once the magnet's tier (from its mass, tuning.tiers) is at least the item's tier. District 'mix' rows: [item id, weight, from, to] - from/to are how far along the street (0..1) the item appears. Targets were set from tools/district_report.gd (a simple steering pilot).",
+	"tuning": {
+		"duration": 90.0,
+		"speed": 110.0,
+		"street_w": 360.0,
+		"lateral_speed": 620.0,
+		"tiers": [0, 25, 120, 400],
+		"radius_base": 44.0,
+		"radius_k": 1.9,
+		"radius_max": 78.0,
+		"size_base": 20.0,
+		"size_k": 1.1,
+		"size_max": 64.0,
+		"pull_cap": 30,
+		"pull_speed": 330.0,
+		"combo_secs": 1.2,
+		"sort_run": 5,
+		"sort_bonus": 50,
+		"stars": [1.0, 1.3, 1.6],
+		"row_gap": 64.0
+	},
+	"items": [
+		{"id": "paperclip", "name": "Paperclip", "tier": 1, "mass": 1, "material": "steel", "size": 9},
+		{"id": "screw", "name": "Screw", "tier": 1, "mass": 1, "material": "steel", "size": 9},
+		{"id": "cap", "name": "Bottle cap", "tier": 1, "mass": 1, "material": "tin", "size": 9},
+		{"id": "nail", "name": "Nail", "tier": 1, "mass": 2, "material": "steel", "size": 10},
+		{"id": "can", "name": "Can", "tier": 2, "mass": 4, "material": "tin", "size": 13},
+		{"id": "spoon", "name": "Spoon", "tier": 2, "mass": 3, "material": "steel", "size": 13},
+		{"id": "padlock", "name": "Padlock", "tier": 2, "mass": 6, "material": "brass", "size": 13},
+		{"id": "wrench", "name": "Wrench", "tier": 2, "mass": 6, "material": "steel", "size": 15},
+		{"id": "bike", "name": "Bike", "tier": 3, "mass": 22, "material": "steel", "size": 26},
+		{"id": "hydrant", "name": "Fire hydrant", "tier": 3, "mass": 28, "material": "brass", "size": 20},
+		{"id": "cart", "name": "Trolley", "tier": 3, "mass": 24, "material": "steel", "size": 26},
+		{"id": "scooter", "name": "Scooter", "tier": 3, "mass": 18, "material": "steel", "size": 24},
+		{"id": "sign", "name": "Road sign", "tier": 4, "mass": 55, "material": "steel", "size": 30},
+		{"id": "mailbox", "name": "Mailbox", "tier": 4, "mass": 60, "material": "tin", "size": 28},
+		{"id": "lamp", "name": "Lamp post", "tier": 4, "mass": 70, "material": "steel", "size": 34},
+		{"id": "car", "name": "Toy car", "tier": 4, "mass": 140, "material": "steel", "size": 44},
+		{"id": "bell", "name": "Town bell", "tier": 4, "mass": 450, "material": "brass", "size": 58, "landmark": true},
+		{"id": "anchor", "name": "Ship's anchor", "tier": 4, "mass": 600, "material": "steel", "size": 62, "landmark": true}
+	],
+	"materials": [
+		{"id": "steel", "name": "Steel", "color": "AEBCC7"},
+		{"id": "tin", "name": "Tin", "color": "E3E7EA"},
+		{"id": "brass", "name": "Brass", "color": "E4B860"}
+	],
+	"districts": [
+		{"id": "suburbs", "name": "Toy Suburbs", "seed": 2601, "target": 340, "ground": "9CCB8E", "blocks": ["F6C7A5", "BFD7EA", "F4E3A1"],
+			"mix": [["paperclip", 4, 0.0, 1.0], ["screw", 4, 0.0, 1.0], ["cap", 3, 0.0, 1.0], ["nail", 2, 0.0, 1.0], ["can", 3, 0.08, 1.0], ["spoon", 2, 0.08, 1.0], ["padlock", 1, 0.2, 1.0], ["wrench", 1, 0.2, 1.0], ["bike", 1, 0.4, 1.0], ["scooter", 1, 0.45, 1.0]]},
+		{"id": "market", "name": "Market Street", "seed": 2602, "target": 800, "ground": "D9C4A0", "blocks": ["E9715B", "FBC05E", "C8DEE7"],
+			"mix": [["paperclip", 3, 0.0, 0.7], ["screw", 3, 0.0, 0.7], ["cap", 4, 0.0, 0.8], ["nail", 2, 0.0, 0.7], ["can", 4, 0.05, 1.0], ["spoon", 3, 0.05, 1.0], ["padlock", 2, 0.15, 1.0], ["wrench", 2, 0.15, 1.0], ["cart", 2, 0.3, 1.0], ["bike", 1, 0.35, 1.0], ["scooter", 1, 0.35, 1.0], ["mailbox", 1, 0.6, 1.0], ["sign", 1, 0.65, 1.0]]},
+		{"id": "downtown", "name": "Downtown", "seed": 2603, "target": 1700, "ground": "B8C2CC", "blocks": ["375D78", "8FA9BC", "FBC05E"], "landmark": "bell", "landmark_at": 0.86,
+			"mix": [["paperclip", 3, 0.0, 0.5], ["screw", 3, 0.0, 0.5], ["nail", 3, 0.0, 0.6], ["cap", 2, 0.0, 0.5], ["can", 3, 0.03, 0.9], ["wrench", 3, 0.05, 1.0], ["padlock", 2, 0.05, 1.0], ["spoon", 2, 0.05, 0.9], ["hydrant", 2, 0.2, 1.0], ["bike", 2, 0.2, 1.0], ["scooter", 1, 0.25, 1.0], ["sign", 2, 0.45, 1.0], ["lamp", 1, 0.5, 1.0], ["car", 1, 0.6, 1.0]]},
+		{"id": "harbor", "name": "Harbor", "seed": 2604, "target": 2900, "ground": "9FC5D6", "blocks": ["E9715B", "375D78", "F4F1E8"], "landmark": "anchor", "landmark_at": 0.84,
+			"mix": [["screw", 3, 0.0, 0.4], ["nail", 3, 0.0, 0.4], ["paperclip", 2, 0.0, 0.3], ["cap", 2, 0.0, 0.4], ["can", 3, 0.02, 0.8], ["wrench", 3, 0.02, 0.9], ["padlock", 3, 0.02, 0.9], ["spoon", 1, 0.02, 0.6], ["cart", 2, 0.15, 1.0], ["hydrant", 2, 0.15, 1.0], ["bike", 2, 0.15, 1.0], ["sign", 2, 0.35, 1.0], ["mailbox", 2, 0.35, 1.0], ["lamp", 2, 0.45, 1.0], ["car", 2, 0.5, 1.0]]}
+	],
+	"skins": [
+		{"id": "classic", "name": "Classic", "body": "E9715B", "tip": "DDE6EC", "stars": 0},
+		{"id": "ocean", "name": "Ocean", "body": "3F7FB0", "tip": "DDE6EC", "stars": 2},
+		{"id": "sunny", "name": "Sunny", "body": "F2B33D", "tip": "FFF6E0", "stars": 4},
+		{"id": "mint", "name": "Mint", "body": "4FB79A", "tip": "E8FFF7", "stars": 7},
+		{"id": "galaxy", "name": "Galaxy", "body": "6C4FA8", "tip": "FBC05E", "stars": 10}
+	],
+	"sculptures": [
+		{"id": "snail", "name": "Screw Snail", "needs": {"screw": 40, "nail": 20}},
+		{"id": "cat", "name": "Can Cat", "needs": {"can": 30, "cap": 30}},
+		{"id": "robot", "name": "Wrench Robot", "needs": {"wrench": 12, "spoon": 12, "padlock": 6}},
+		{"id": "bird", "name": "Bike Bird", "needs": {"bike": 6, "scooter": 4}},
+		{"id": "giraffe", "name": "Sign Giraffe", "needs": {"sign": 4, "lamp": 3}},
+		{"id": "tower", "name": "Bell Tower", "needs": {"bell": 1, "car": 3}},
+		{"id": "whale", "name": "Anchor Whale", "needs": {"anchor": 1, "cart": 4, "mailbox": 2}}
+	]
+}

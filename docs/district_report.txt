@@ -1,0 +1,8 @@
+Magnet City content report: 4 districts, 18 kinds of metal thing, 90-second runs.
+
+  Toy Suburbs   target  340  on the street   916  far-looking pilot  708 (3 stars, tier 4)  near-looking pilot  741 (3 stars)  no steering  245  305 items  OK
+  Market Street target  800  on the street  2199  far-looking pilot 1734 (3 stars, tier 4)  near-looking pilot 1872 (3 stars)  no steering  490  300 items  OK
+  Downtown      target 1700  on the street  4600  far-looking pilot 3419 (3 stars, tier 4)  near-looking pilot 3793 (3 stars)  no steering 1240  290 items  OK
+  Harbor        target 2900  on the street  7660  far-looking pilot 5133 (3 stars, tier 4)  near-looking pilot 6051 (3 stars)  no steering 2211  298 items  OK
+
+RESULT: every district's target is reachable by two steering pilots but not without steering, every tier and landmark can be pulled, and runs replay identically

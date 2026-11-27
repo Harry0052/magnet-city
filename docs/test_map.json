@@ -1,0 +1,56 @@
+{
+	"title": "Magnet City",
+	"sweeps": [
+		{"label": "Every district's target is reachable by steering but not without (content report)", "file": "docs/district_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every district's target is reachable"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Pickup awarded once.",
+			"how": "A thing changes from idle to pulled to collected exactly once; collecting it again does nothing. In full runs of every district, the tally equals the collected items and the mass equals their sum. A finished run carries an id, so the same result recorded twice adds nothing.",
+			"tests": ["test_magnet.gd::test_t01_a_pickup_is_awarded_once"],
+			"bot": ["things are pulled in"]},
+		{"id": "T02", "text": "Attraction does not create hundreds of expensive rigidbodies.",
+			"how": "Every metal thing is a small dictionary in one list, drawn by a single canvas: no physics bodies, areas or collision shapes anywhere in the run. The list never grows, at most 30 things are in flight at once, and the run screen keeps exactly the same number of nodes after 25 seconds of pulling.",
+			"tests": ["test_magnet.gd::test_t02_pulling_creates_no_physics_bodies", "test_magnet.gd::test_t02_the_run_screen_keeps_a_fixed_node_count"]},
+		{"id": "T03", "text": "Heavy items cannot move before tier unlock.",
+			"how": "A bike in reach of a tier-1 magnet stays exactly where it is (it strains, drawn wobbling with a badge of the tier it needs) and the player is told why; a tier-3 magnet pulls it in. Tiers step at 25, 120 and 400 mass, and the pull never shrinks as mass grows.",
+			"tests": ["test_magnet.gd::test_t03_heavy_things_cannot_move_before_their_tier"]},
+		{"id": "T04", "text": "Clock freezes on pause.",
+			"how": "The run only moves when the screen steps it, so pausing (the scene tree stops) freezes the clock and the magnet. The clock also waits for the first touch. The rules read no wall clock or timers.",
+			"tests": ["test_magnet.gd::test_t04_the_clock_freezes_on_pause", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the clock waits for the first touch", "the clock stood still while paused", "and runs again"]},
+		{"id": "T05", "text": "Target mass is reachable.",
+			"how": "Every district is played for the full 90 seconds by two steering pilots (one looks far ahead, one only a little): both reach the target and three stars are possible. Rolling straight up the middle without steering doesn't reach it, so steering matters. Every landmark can be pulled in.",
+			"tests": ["test_magnet.gd::test_t05_every_target_is_reachable"],
+			"bot": ["the target was reached: stars saved"]},
+		{"id": "T06", "text": "Replay same seed is consistent.",
+			"how": "Each district's street is built from its seed: the same every time, different between districts. The run is stepped at a fixed 1/60 s, so the same steering gives exactly the same mass, score, position, sorts and tally. Retry reloads the same district.",
+			"tests": ["test_magnet.gd::test_t06_the_same_seed_replays_the_same"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "PLAY goes straight into the first run; the clock waits for a touch while a hint shows dragging left and right.", "bot": ["the first run is guided", "the clock runs once you steer", "the magnet follows the finger"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification. A real call needs a device.", "bot": ["the pause menu"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the pause menu"]},
+		{"case": "Rapid double tapping", "how": "A result is recorded once per run id; result buttons close the card once. Random taps are part of the soak.", "tests": ["test_magnet.gd::test_t01_a_pickup_is_awarded_once"], "soak": true},
+		{"case": "Swipe off-screen", "how": "Steering is clamped to the street, and a drag that leaves the view keeps steering until released. Wild steering beyond both sides never takes the magnet off the street.", "tests": ["test_magnet.gd::test_random_steering_stress"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 768 x 1024 tablet; the street scales to the width.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The run steps at a fixed 1/60 s however fast frames come (up to four steps a frame), so a slow phone gets the same run.", "tests": ["test_magnet.gd::test_t06_the_same_seed_replays_the_same"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_magnet.gd::test_save_repair"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "The same run id recorded twice changes nothing; a worse run never lowers a best.", "tests": ["test_magnet.gd::test_t01_a_pickup_is_awarded_once", "test_magnet.gd::test_the_book_districts_skins_and_sculptures"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: wild random steering (beyond both sides) in every district for a full run: it lasts exactly 90 seconds and the magnet never leaves the street.", "tests": ["test_magnet.gd::test_random_steering_stress"]},
+		{"case": "Districts, skins and sculptures", "how": "Districts open by reaching the previous target; stars open magnets; all scrap (even from missed runs) builds sculptures.", "tests": ["test_magnet.gd::test_the_book_districts_skins_and_sculptures", "test_magnet.gd::test_combos_and_sorting"], "bot": ["Market Street opens", "stars open the ocean magnet", "the ocean magnet is chosen", "the sculptures"]}
+	],
+	"not_tested": [
+		"Play by real people on a physical phone.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"How hard the targets feel to people: they were set against simple steering pilots.",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}
